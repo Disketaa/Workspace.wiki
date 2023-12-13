@@ -35,7 +35,7 @@
 
 ```
 ...
-  "new:fishing": {
+  "custom:fishing": {
     "name": "gui.generated.fishing",
     "order": 2,
     "icon": {
@@ -54,8 +54,8 @@
 
 ```
 ...
-  "fishing": {
-    "name": "gui.generated.fishing",
+  "custom:fishing": {
+    "name": "gui.custom.fishing",
     "order": 97,
     "icon": {
       "stack": "item:minecraft:knowledge_book"
@@ -67,7 +67,7 @@
 либо писать лишь:
 ```
 ...
-  "fishing": "gui.generated.fishing"
+  "fishing": "gui.custom.fishing"
 ...
 ```
 а дополнительную настройку делать уже в `assets/emi/category/properties/emi.json` 
@@ -92,11 +92,46 @@
 ...
 ```
 
-Где `type` это шаблон отображение рецепта, а не категория.
+Где `"type": "emi:world_interaction"` это шаблон отображение рецепта, а не категория. (возможно)
 
 ---
 
 > Я опять вижу два способа:
+
+### Способ 1
+Добавить ключ `"category"`, который будет отображать рецепт в указанной категории.  
+Если он не установлен, то рецепт будет отображаться в его типе. `World` в Взаимодействие, `Info` в Инфо.
+
+Т.е кастомный рецепт будет выглядеть так:
+
+```
+...
+{
+  "category": "custom:fishing",
+  "type": "emi:world_interaction",
+  "left": "item:minecraft:torch",
+  "right": "item:minecraft:redstone_block",
+  "output": "item:minecraft:redstone_torch"
+}
+...
+```
+---
+
+### Способ 2
+Определять рецепт в категорию, если он лежит в соответствующей / указанной папке (и последующих под-папках):  
+Например кастомная категория `fishing` будет отображаться рецепты из папки `assets/emi/recipe/additions/fishing/` либо, например из: `assets/emi/recipe/additions/fishing/junk/`
+Вместе с этим, тогда, для категории нужно будет задать папку в её json-е:  
+
+```
+...
+  {
+  "fishing": "gui.custom.fishing"
+  "folder": "fishing"
+  }
+...
+```
+
+
 
 
 
