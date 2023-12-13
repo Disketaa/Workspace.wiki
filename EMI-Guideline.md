@@ -36,7 +36,7 @@
 ```
 ...
   "custom:fishing": {
-    "name": "gui.generated.fishing",
+    "name": "gui.custom.fishing",
     "order": 2,
     "icon": {
       "stack": "item:minecraft:fishing_rod"
